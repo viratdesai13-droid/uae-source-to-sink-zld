@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Dhafra Smart Lagoon & Zero-Liquid-Discharge Story</title>
+<style>
+  :root {
+    --bg-dark: #071923;
+    --card-bg: rgba(11, 34, 48, 0.88);
+    --accent-gold: #f59e0b;
+    --accent-teal: #14b8a6;
+    --accent-sky: #38bdf8;
+    --accent-emerald: #10b981;
+    --text-main: #f8fafc;
+    --text-muted: #cbd5e1;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* Top Navigation & Progress Bar */
+  header {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(7, 25, 35, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+    padding: 0.85rem 2rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .brand {
+    font-weight: 700;
+    font-size: 1.05rem;
+    letter-spacing: 0.03em;
+    color: var(--accent-sky);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .brand span.badge {
+    background: rgba(20, 184, 166, 0.2);
+    color: var(--accent-teal);
+    border: 1px solid rgba(20, 184, 166, 0.4);
+    font-size: 0.72rem;
+    padding: 0.15rem 0.5rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .controls {
+    display: flex;
+    gap: 0.6rem;
+    align-items: center;
+  }
+
+  button {
+    background: rgba(56, 189, 248, 0.14);
+    color: var(--text-main);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    padding: 0.45rem 0.95rem;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  button:hover {
+    background: rgba(56, 189, 248, 0.28);
+    transform: translateY(-1px);
+  }
+
+  button.primary {
+    background: linear-gradient(135deg, #0d9488, #0284c7);
+    border: none;
+    color: #fff;
+  }
+
+  button.primary:hover {
+    filter: brightness(1.1);
+  }
+
+  #progress-bar {
+    position: fixed;
+    top: 56px; left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent-gold), var(--accent-sky), var(--accent-emerald));
+    width: 0%;
+    z-index: 101;
+    transition: width 0.15s ease-out;
+  }
+
+  /* Hero Banner */
+  .hero {
+    padding: 7.5rem 1.5rem 3.5rem;
+    text-align: center;
+    background: radial-gradient(circle at 50% 15%, rgba(245, 158, 11, 0.18), transparent 60%),
+                linear-gradient(180deg, #0b2536 0%, #071923 100%);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+
+  .hero h1 {
+    font-size: clamp(2rem, 4vw, 3.1rem);
+    font-weight: 800;
+    line-height: 1.18;
+    max-width: 860px;
+    margin: 0 auto 1rem;
+    background: linear-gradient(90deg, #fde68a, #bae6fd, #a7f3d0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .hero p {
+    max-width: 680px;
+    margin: 0 auto 1.75rem;
+    color: var(--text-muted);
+    font-size: 1.08rem;
+  }
+
+  .kpi-strip {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .kpi-pill {
+    background: rgba(15, 43, 61, 0.8);
+    border: 1px solid rgba(56, 189, 248, 0.22);
+    padding: 0.6rem 1.1rem;
+    border-radius: 12px;
+    font-size: 0.88rem;
+  }
+
+  .kpi-pill strong {
+    color: var(--accent-sky);
+    font-size: 1.02rem;
+  }
+
+  /* Story Scenes Container */
+  main {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 4.5rem;
+  }
+
+  .scene {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 2.25rem;
+    align-items: center;
+    background: var(--card-bg);
+    border: 1px solid rgba(56, 189, 248, 0.16);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    opacity: 0.45;
+    transform: translateY(18px);
+    transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.4s ease;
+  }
+
+  .scene.active {
+    opacity: 1;
+    transform: translateY(0);
+    border-color: rgba(56, 189, 248, 0.55);
+  }
+
+  .scene:nth-child(even) .visual-box {
+    order: 2;
+  }
+
+  .visual-box {
+    width: 100%;
+    border-radius: 14px;
+    overflow: hidden;
+    background: #06151e;
+    border: 1px solid rgba(255,255,255,0.08);
+    position: relative;
+  }
+
+  .visual-box svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .shot-tag {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: var(--accent-gold);
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.35);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+    margin-bottom: 0.75rem;
+  }
+
+  .scene.teal .shot-tag {
+    color: var(--accent-teal);
+    background: rgba(20, 184, 166, 0.14);
+    border-color: rgba(20, 184, 166, 0.35);
+  }
+
+  .scene.emerald .shot-tag {
+    color: var(--accent-emerald);
+    background: rgba(16, 185, 129, 0.14);
+    border-color: rgba(16, 185, 129, 0.35);
+  }
+
+  .narrative-box h2 {
+    font-size: 1.45rem;
+    margin-bottom: 0.85rem;
+    color: #fff;
+  }
+
+  .narrator-label {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--accent-sky);
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .narrator-text {
+    font-size: 1.08rem;
+    color: #e2e8f0;
+    background: rgba(7, 25, 35, 0.65);
+    border-left: 3px solid var(--accent-sky);
+    padding: 0.9rem 1.1rem;
+    border-radius: 0 10px 10px 0;
+    margin-bottom: 1rem;
+  }
+
+  .scene-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .metric-chip {
+    font-size: 0.8rem;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+    color: var(--text-muted);
+  }
+
+  /* SVG Animations */
+  @keyframes pulseSun {
+    0%, 100% { transform: scale(1); opacity: 0.9; }
+    50% { transform: scale(1.07); opacity: 1; }
+  }
+  @keyframes riseSteam {
+    0% { transform: translateY(0); opacity: 0; }
+    40% { opacity: 0.85; }
+    100% { transform: translateY(-28px); opacity: 0; }
+  }
+  @keyframes pipeFlow {
+    to { stroke-dashoffset: -36; }
+  }
+  @keyframes waveFloat {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(8px); }
+  }
+  @keyframes bubbleUp {
+    0% { transform: translateY(0); opacity: 0.8; }
+    100% { transform: translateY(-22px); opacity: 0; }
+  }
+
+  .sun-glow { transform-origin: 410px 48px; animation: pulseSun 3.5s infinite ease-in-out; }
+  .steam-1 { animation: riseSteam 2.8s infinite ease-in; }
+  .steam-2 { animation: riseSteam 2.8s infinite ease-in 0.9s; }
+  .steam-3 { animation: riseSteam 2.8s infinite ease-in 1.8s; }
+  .flow-line { stroke-dasharray: 10 8; animation: pipeFlow 1.2s linear infinite; }
+  .wave-shift { animation: waveFloat 3s infinite ease-in-out; }
+  .gas-bubble { animation: bubbleUp 2.4s infinite ease-out; }
+
+  footer {
+    text-align: center;
+    padding: 2.5rem 1.5rem;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: var(--text-muted);
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 840px) {
+    .scene {
+      grid-template-columns: 1fr;
+      padding: 1.4rem;
+    }
+    .scene:nth-child(even) .visual-box {
+      order: 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span>AL DHAFRA LAGOON &amp; ZLD SALTWORKS</span>
+    <span class="badge">Visual Story</span>
+  </div>
+  <div class="controls">
+    <button id="narrate-btn" class="primary" onclick="toggleVoice()">🔊 Read Aloud</button>
+    <button id="autoplay-btn" onclick="toggleAutoScroll()">▶ Auto-Play Story</button>
+  </div>
+</header>
+<div id="progress-bar"></div>
+
+<section class="hero">
+  <h1>From Hypersaline Crisis to Blue Carbon &amp; Zero-Waste Salt</h1>
+  <p>An interactive visual narrative showing how subsurface brine extraction and Zero Liquid Discharge (ZLD) restore Abu Dhabi’s Al Dhafra mangroves while protecting the Arabian Gulf.</p>
+  <div class="kpi-strip">
+    <div class="kpi-pill"><strong>39°C</strong> Summer Lagoon Peak</div>
+    <div class="kpi-pill"><strong>70–90+ ppt</strong> Trapped Bottom Brine</div>
+    <div class="kpi-pill"><strong>0 Liters</strong> Returned to Gulf</div>
+    <div class="kpi-pill"><strong>1,250 t/yr</strong> Industrial Salt Yield</div>
+  </div>
+</section>
+
+<main id="story-container">
+
+  <!-- SCENE 1 -->
+  <article class="scene active" data-scene="1">
+    <div class="visual-box">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.45"/>
+            <stop offset="100%" stop-color="#0c2d40"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="280" fill="url(#sky1)"/>
+        <circle class="sun-glow" cx="410" cy="48" r="32" fill="#fbbf24"/>
+        <circle cx="410" cy="48" r="44" fill="#fbbf24" opacity="0.22"/>
+        <!-- Evaporation Arrows -->
+        <g stroke="#fde68a" stroke-width="2.5" fill="none" stroke-linecap="round">
+          <path class="steam-1" d="M120 125 Q112 110 120 95 Q128 80 120 65"/>
+          <path class="steam-2" d="M220 125 Q212 110 220 95 Q228 80 220 65"/>
+          <path class="steam-3" d="M320 125 Q312 110 320 95 Q328 80 320 65"/>
+        </g>
+        <text x="155" y="55" fill="#fde68a" font-size="12" font-weight="700">EVAPORATION (~39°C)</text>
+        <!-- Upper Lagoon Water -->
+        <rect x="0" y="130" width="480" height="55" fill="#0284c7" opacity="0.65"/>
+        <text x="20" y="160" fill="#e0f2fe" font-size="12" font-weight="600">Warm Surface Water (~45–55 ppt)</text>
+        <!-- Heavy Sinking Brine -->
+        <rect x="0" y="185" width="480" height="50" fill="#1e3a8a" opacity="0.9"/>
+        <text x="20" y="214" fill="#93c5fd" font-size="13" font-weight="700">Dense Sinking Brine (70–90+ ppt — 2× Ocean Salinity)</text>
+        <!-- Seabed -->
+        <rect x="0" y="235" width="480" height="45" fill="#451a03"/>
+        <text x="20" y="262" fill="#fcd34d" font-size="11">Salt-Saturated Sabkha Mud</text>
+      </svg>
+    </div>
+    <div class="narrative-box">
+      <div class="shot-tag">Opening — Scorching lagoon, shallow water shimmering</div>
+      <h2>The Summer Heat Trap</h2>
+      <div class="narrator-label">Narrator</div>
+      <p class="narrator-text">In Al Dhafra, the summer sun heats a coastal lagoon to nearly 39°C. Water evaporates, but salt remains behind—forming a dense brine twice as salty as the ocean.</p>
+      <div class="scene-metrics">
+        <span class="metric-chip">Surface Temp: 34.9–39.1°C</span>
+        <span class="metric-chip">Bottom Density Stratification</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 2 -->
+  <article class="scene" data-scene="2">
+    <div class="visual-box">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="280" fill="#092230"/>
+        <!-- Water & Brine -->
+        <rect x="0" y="135" width="480" height="45" fill="#0369a1" opacity="0.55"/>
+        <rect x="0" y="180" width="480" height="45" fill="#1e3a8a" opacity="0.88"/>
+        <!-- Anoxic Mud -->
+        <rect x="0" y="225" width="480" height="55" fill="#291509"/>
+        <!-- Stunted Mangrove Tree -->
+        <path d="M165 225 L165 110 M165 145 L130 120 M165 135 L205 112 M165 215 L135 245 M165 215 L195 245 M165 215 L165 250" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+        <!-- Salt-crusted olive leaves -->
+        <ellipse cx="130" cy="115" rx="28" ry="16" fill="#65a30d"/>
+        <ellipse cx="205" cy="108" rx="30" ry="17" fill="#65a30d"/>
+        <ellipse cx="165" cy="95" rx="34" ry="19" fill="#4d7c0f"/>
+        <!-- White Salt Crystals on Leaves -->
+        <circle cx="122" cy="112" r="2.5" fill="#ffffff"/>
+        <circle cx="138" cy="118" r="2" fill="#ffffff"/>
+        <circle cx="200" cy="104" r="2.5" fill="#ffffff"/>
+        <circle cx="214" cy="111" r="2" fill="#ffffff"/>
+        <circle cx="160" cy="90" r="2.5" fill="#ffffff"/>
+        <!-- Toxic H2S Bubbles -->
+        <circle class="gas-bubble" cx="110" cy="240" r="4" fill="#a3e635"/>
+        <circle class="gas-bubble" cx="235" cy="245" r="5" fill="#a3e635" style="animation-delay:0.8s"/>
+        <circle class="gas-bubble" cx="310" cy="238" r="4" fill="#a3e635" style="animation-delay:1.5s"/>
+        <text x="245" y="105" fill="#fef08a" font-size="12" font-weight="700">Salt Crystals Excreted on Leaves</text>
+        <text x="245" y="206" fill="#93c5fd" font-size="12">Osmotic Drought Pulls Water Out</text>
+        <text x="245" y="255" fill="#bef264" font-size="12" font-weight="700">0.09 mg/L Oxygen • Toxic H₂S Gas</text>
+      </svg>
+    </div>
+    <div class="narrative-box">
+      <div class="shot-tag">Close-up — Salt-crusted mangrove leaves</div>
+      <h2>Thirsty Amidst the Sea</h2>
+      <div class="narrator-label">Narrator</div>
+      <p class="narrator-text">The grey mangroves stand beside an entire sea of water, yet they look thirsty. Their roots struggle to absorb moisture because the heavy saltwater pulls water away from them. Beneath the mud, oxygen disappears and toxic, rotten-egg gas begins to build.</p>
+      <div class="scene-metrics">
+        <span class="metric-chip">Canopy Stunted: 1.5–3.0 m</span>
+        <span class="metric-chip">H₂S Sulfide: 0.85 µM</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 3 -->
+  <article class="scene" data-scene="3">
+    <div class="visual-box">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="280" fill="#082436"/>
+        <!-- Open Gulf Water (Left) -->
+        <rect x="0" y="115" width="185" height="115" fill="#0284c7" opacity="0.8"/>
+        <path class="wave-shift" d="M110 130 L155 130 L145 122 M155 130 L145 138" stroke="#e0f2fe" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="16" y="102" fill="#38bdf8" font-size="12" font-weight="700">ARABIAN GULF (42 ppt)</text>
+        <!-- Seagrass & Marine Life -->
+        <path d="M35 230 Q30 205 38 190 M48 230 Q54 205 46 188 M75 230 Q70 205 78 192 M90 230 Q95 205 88 188" stroke="#10b981" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <text x="16" y="255" fill="#6ee7b7" font-size="11" font-weight="700">Protected Seagrass, Dugongs &amp; Turtles</text>
+        <!-- Coastal Sandbar -->
+        <polygon points="150,230 185,125 220,125 255,230" fill="#d97706"/>
+        <text x="176" y="175" fill="#fef3c7" font-size="11" font-weight="700">Sandbar</text>
+        <!-- Blocked Lagoon (Right) -->
+        <rect x="220" y="130" width="260" height="50" fill="#0369a1" opacity="0.55"/>
+        <rect x="235" y="180" width="245" height="50" fill="#1e3a8a"/>
+        <rect x="0" y="230" width="480" height="50" fill="#78350f"/>
+        <text x="260" y="209" fill="#93c5fd" font-size="12" font-weight="700">Heavy Brine Blocks Tidal Flow</text>
+        <!-- No Ocean Dumping Badge -->
+        <rect x="255" y="82" width="205" height="28" rx="6" fill="rgba(239, 68, 68, 0.2)" stroke="#ef4444"/>
+        <text x="267" y="100" fill="#fca5a5" font-size="11" font-weight="700">✕ No Ocean Brine Dumping</text>
+      </svg>
+    </div>
+    <div class="narrative-box">
+      <div class="shot-tag">Wide shot — Sandbar and Arabian Gulf</div>
+      <h2>Why Dumping Into the Sea Fails</h2>
+      <div class="narrator-label">Narrator</div>
+      <p class="narrator-text">At high tide, the Arabian Gulf tries to refresh the lagoon. But the dense brine is too heavy to move. Pumping it into the sea would only smother nearby seagrass meadows—home to dugongs, turtles, and young fish.</p>
+      <div class="scene-metrics">
+        <span class="metric-chip">EAD 2021 Marine Regs</span>
+        <span class="metric-chip">Zero Coastal Outfall</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 4 -->
+  <article class="scene teal" data-scene="4">
+    <div class="visual-box">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="280" fill="#071f2e"/>
+        <!-- Lagoon Water -->
+        <rect x="0" y="95" width="380" height="45" fill="#0284c7" opacity="0.6"/>
+        <rect x="0" y="140" width="380" height="35" fill="#1e3a8a" opacity="0.85"/>
+        <!-- Seabed & Shore -->
+        <polygon points="0,175 360,175 400,135 480,135 480,280 0,280" fill="#5c2d16"/>
+        <!-- Mangrove Roots (-0.8m) -->
+        <path d="M95 175 L95 75 M95 105 L70 85 M95 100 L120 82 M95 170 L75 198 M95 170 L115 198 M95 170 L95 202" stroke="#92400e" stroke-width="6" stroke-linecap="round"/>
+        <ellipse cx="95" cy="70" rx="34" ry="18" fill="#10b981"/>
+        <line x1="20" y1="206" x2="340" y2="206" stroke="#6ee7b7" stroke-dasharray="4 4" stroke-width="1.5"/>
+        <text x="22" y="220" fill="#6ee7b7" font-size="10">Root Zone Limit (-0.8 m) — 100% Untouched</text>
+        <!-- Sub-Root Pipe (-1.5m) -->
+        <rect x="55" y="236" width="365" height="14" rx="7" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+        <line class="flow-line" x1="65" y1="243" x2="412" y2="243" stroke="#f59e0b" stroke-width="3"/>
+        <!-- Capped Wells (Risers) -->
+        <g>
+          <rect x="170" y="155" width="14" height="82" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="165" y="151" width="24" height="5" rx="2" fill="#f59e0b"/>
+          <rect x="265" y="155" width="14" height="82" fill="#334155" stroke="#94a3b8" stroke-width="1.5"/>
+          <rect x="260" y="151" width="24" height="5" rx="2" fill="#f59e0b"/>
+        </g>
+        <text x="155" y="142" fill="#fde68a" font-size="11" font-weight="700">Sealed-Top Capped Wells (Wildlife Safe)</text>
+        <text x="70" y="268" fill="#38bdf8" font-size="11" font-weight="700">Trenchless Sub-Root Pipe (-1.5 m Deep)</text>
+      </svg>
+    </div>
+    <div class="narrative-box">
+      <div class="shot-tag">Technical visuals — Underground pipe and capped wells</div>
+      <h2>The Secret Underground Straw</h2>
+      <div class="narrator-label">Narrator</div>
+      <p class="narrator-text">The solution is a hidden underground straw. From the dry shore, a sealed pipe runs beneath the mangrove roots. Slim, capped wells draw only the heavy brine from the lagoon floor—without harming roots or trapping wildlife.</p>
+      <div class="scene-metrics">
+        <span class="metric-chip">Mini-HDD Bore: -1.5 m</span>
+        <span class="metric-chip">Gravel Inverse Borewells</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 5 -->
+  <article class="scene teal" data-scene="5">
+    <div class="visual-box">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="280" fill="#082638"/>
+        <!-- Solar Panel & Sensor Controller -->
+        <polygon points="340,45 415,30 425,65 350,80" fill="#1d4ed8" stroke="#93c5fd" stroke-width="2"/>
+        <rect x="368" y="75" width="8" height="45" fill="#64748b"/>
+        <rect x="335" y="100" width="115" height="44" rx="6" fill="#0f172a" stroke="#14b8a6" stroke-width="2"/>
+        <text x="345" y="118" fill="#5eead4" font-size="10" font-weight="700">ESP32 SOLAR CTRL</text>
+        <text x="345" y="134" fill="#fde68a" font-size="10">&gt;50 ppt → SIPPING</text>
+        <!-- Open Gulf Refilling Over Sandbar -->
+        <rect x="0" y="118" width="175" height="112" fill="#0ea5e9" opacity="0.85"/>
+        <path d="M125 118 Q175 108 215 125 L215 142 Q175 128 125 135 Z" fill="#38bdf8"/>
+        <path class="wave-shift" d="M135 122 L195 126" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round"/>
+        <text x="18" y="104" fill="#7dd3fc" font-size="12" font-weight="700">Clean Gulf Water Flows In (~42 ppt)</text>
+        <!-- Sandbar -->
+        <polygon points="145,230 175,132 205,132 235,230" fill="#d97706"/>
+        <!-- Refreshed Lagoon -->
+        <rect x="205" y="125" width="275" height="105" fill="#0284c7" opacity="0.78"/>
+        <rect x="0" y="230" width="480" height="50" fill="#5c2d16"/>
+        <text x="235" y="182" fill="#e0f2fe" font-size="12" font-weight="700">Oxygen-Rich Lagoon Equilibrium (42–46 ppt)</text>
+      </svg>
+    </div>
+    <div class="narrative-box">
+      <div class="shot-tag">Solar sensors and rising tide</div>
+      <h2>Free Passive Tidal Refill</h2>
+      <div class="narrator-label">Narrator</div>
+      <p class="narrator-text">Solar-powered sensors detect rising salinity. As the brine is removed, the water level dips, allowing clean, oxygen-rich seawater to flow naturally over the sandbar.</p>
+      <div class="scene-metrics">
+        <span class="metric-chip">Open &gt;50 ppt • Close ≤46 ppt</span>
+        <span class="metric-chip">Zero-Energy Tidal Refill</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 6 -->
+  <article class="scene" data-scene="6">
+    <div class="visual-box">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <rect width="480" height="280" fill="#1c1917"/>
+        <rect x="0" y="0" width="480" height="110" fill="#78350f" opacity="0.45"/>
+        <circle class="sun-glow" cx="65" cy="48" r="26" fill="#fbbf24"/>
+        <!-- Desert Floor -->
+        <rect x="0" y="110" width="480" height="170" fill="#92400e"/>
+        <!-- H2S Scrubber Tower -->
+        <rect x="35" y="125" width="42" height="85" rx="4" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+        <text x="24" y="226" fill="#e2e8f0" font-size="10" font-weight="700">H₂S Scrubber</text>
+        <!-- Pipe to Solar Ponds -->
+        <line x1="77" y1="175" x2="125" y2="175" stroke="#38bdf8" stroke-width="5"/>
+        <!-- Lined Solar Evaporation Pond -->
+        <polygon points="125,145 335,145 355,215 105,215" fill="#0284c7" stroke="#e2e8f0" stroke-width="2.5"/>
+        <!-- Salt Crystals Forming -->
+        <polygon points="145,205 170,182 195,205" fill="#f8fafc"/>
+        <polygon points="205,205 235,176 265,205" fill="#ffffff"/>
+        <polygon points="275,205 300,184 325,205" fill="#f1f5f9"/>
+        <text x="155" y="166" fill="#e0f2fe" font-size="11" font-weight="700">1.0 ha HDPE Solar Evaporation Ponds</text>
+        <!-- Salt Harvest Bags -->
+        <rect x="375" y="150" width="80" height="65" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+        <text x="386" y="178" fill="#0f172a" font-size="11" font-weight="800">1,250 t/yr</text>
+        <text x="386" y="194" fill="#334155" font-size="10" font-weight="700">Bulk NaCl</text>
+        <text x="125" y="255" fill="#fde68a" font-size="12" font-weight="700">100% Zero Liquid Discharge (0 L Returned to Nature)</text>
+      </svg>
+    </div>
+    <div class="narrative-box">
+      <div class="shot-tag">Solar ponds in the desert</div>
+      <h2>Turning Brine Into Industrial Treasure</h2>
+      <div class="narrator-label">Narrator</div>
+      <p class="narrator-text">The brine is taken onshore, treated for toxic gas, and evaporated in lined solar ponds. No wastewater returns to nature. Instead, the process produces up to 1,250 tonnes of industrial salt each year.</p>
+      <div class="scene-metrics">
+        <span class="metric-chip">True ZLD: 0 L Discharge</span>
+        <span class="metric-chip">~2.1-Year CAPEX Payback</span>
+      </div>
+    </div>
+  </article>
+
+  <!-- SCENE 7 -->
+  <article class="scene emerald" data-scene="7">
+    <div class="visual-box">
+      <svg viewBox="0 0 480 280" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="sky7" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.35"/>
+            <stop offset="100%" stop-color="#06283d"/>
+          </linearGradient>
+        </defs>
+        <rect width="480" height="280" fill="url(#sky7)"/>
+        <!-- Clear Lagoon & Gulf -->
+        <rect x="0" y="150" width="480" height="80" fill="#0284c7" opacity="0.8"/>
+        <rect x="0" y="230" width="480" height="50" fill="#78350f"/>
+        <!-- Tall Lush Mangroves -->
+        <g>
+          <path d="M110 230 L110 75 M110 120 L75 95 M110 110 L145 88 M110 220 L85 245 M110 220 L135 245" stroke="#78350f" stroke-width="9" stroke-linecap="round"/>
+          <ellipse cx="110" cy="70" rx="52" ry="28" fill="#10b981"/>
+          <ellipse cx="75" cy="92" rx="34" ry="20" fill="#059669"/>
+          <ellipse cx="145" cy="86" rx="36" ry="20" fill="#34d399"/>
+        </g>
+        <g>
+          <path d="M250 230 L250 85 M250 125 L220 102 M250 118 L282 96 M250 220 L228 245 M250 220 L272 245" stroke="#78350f" stroke-width="8" stroke-linecap="round"/>
+          <ellipse cx="250" cy="80" rx="48" ry="25" fill="#10b981"/>
+          <ellipse cx="220" cy="100" rx="30" ry="18" fill="#059669"/>
+          <ellipse cx="282" cy="95" rx="32" ry="18" fill="#34d399"/>
+        </g>
+        <!-- Swimming Fish -->
+        <path d="M350 190 Q368 180 382 190 Q368 200 350 190 M382 190 L392 183 L392 197 Z" fill="#fbbf24"/>
+        <path d="M395 210 Q410 202 422 210 Q410 218 395 210 M422 210 L430 204 L430 216 Z" fill="#38bdf8"/>
+        <!-- Outcome Badges -->
+        <rect x="315" y="45" width="145" height="82" rx="10" fill="rgba(6, 40, 61, 0.85)" stroke="#10b981"/>
+        <text x="328" y="68" fill="#6ee7b7" font-size="11" font-weight="700">✓ 3.5+ m Canopy</text>
+        <text x="328" y="88" fill="#6ee7b7" font-size="11" font-weight="700">✓ Blue Carbon Sink</text>
+        <text x="328" y="108" fill="#6ee7b7" font-size="11" font-weight="700">✓ UAE Net Zero 2050</text>
+      </svg>
+    </div>
+    <div class="narrative-box">
+      <div class="shot-tag emerald">Final — Greener mangroves, clear lagoon</div>
+      <h2>A Thriving Coastal Future</h2>
+      <div class="narrator-label">Narrator</div>
+      <p class="narrator-text">The Gulf stays protected. The mangroves grow. And a coastal crisis becomes blue carbon, local industry, and new life.</p>
+      <div class="scene-metrics">
+        <span class="metric-chip">UAE 100M Mangrove Goal</span>
+        <span class="metric-chip">4 Permanent Local Jobs</span>
+      </div>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  Al Dhafra Smart Lagoon Remediation &amp; Zero-Liquid-Discharge Solar Saltworks • Aligned with UAE Net Zero 2050 &amp; Abu Dhabi Mangrove Initiative
+</footer>
+
+<script>
+  const scenes = document.querySelectorAll('.scene');
+  const progressBar = document.getElementById('progress-bar');
+  let autoScrollTimer = null;
+  let isSpeaking = false;
+
+  // Highlight scenes on scroll & update progress bar
+  function updateOnScroll() {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    progressBar.style.width = progress + '%';
+
+    const triggerPoint = window.innerHeight * 0.72;
+    scenes.forEach(scene => {
+      const rect = scene.getBoundingClientRect();
+      if (rect.top < triggerPoint && rect.bottom > 100) {
+        scene.classList.add('active');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', updateOnScroll);
+  updateOnScroll();
+
+  // Auto-play smooth scroll through scenes
+  function toggleAutoScroll() {
+    const btn = document.getElementById('autoplay-btn');
+    if (autoScrollTimer) {
+      clearInterval(autoScrollTimer);
+      autoScrollTimer = null;
+      btn.textContent = '▶ Auto-Play Story';
+      return;
+    }
+    btn.textContent = '⏸ Pause Auto-Play';
+    let currentIndex = 0;
+    scenes[0].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    autoScrollTimer = setInterval(() => {
+      currentIndex++;
+      if (currentIndex >= scenes.length) {
+        clearInterval(autoScrollTimer);
+        autoScrollTimer = null;
+        btn.textContent = '▶ Auto-Play Story';
+        return;
+      }
+      scenes[currentIndex].scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 5500);
+  }
+
+  // Browser Text-to-Speech Narrator
+  function toggleVoice() {
+    const btn = document.getElementById('narrate-btn');
+    if (!('speechSynthesis' in window)) {
+      alert('Text-to-speech is not supported in this browser.');
+      return;
+    }
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      isSpeaking = false;
+      btn.textContent = '🔊 Read Aloud';
+      return;
+    }
+
+    isSpeaking = true;
+    btn.textContent = '⏹ Stop Voice';
+    let index = 0;
+
+    function speakNext() {
+      if (!isSpeaking || index >= scenes.length) {
+        isSpeaking = false;
+        btn.textContent = '🔊 Read Aloud';
+        return;
+      }
+      const scene = scenes[index];
+      scene.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const text = scene.querySelector('.narrator-text').innerText;
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.rate = 0.96;
+      utterance.onend = () => {
+        index++;
+        speakNext();
+      };
+      window.speechSynthesis.speak(utterance);
+    }
+
+    speakNext();
+  }
+</script>
+</body>
+</html>
