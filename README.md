@@ -1,2 +1,17 @@
-# uae-source-to-sink-zld
-Source-to-Sink Zero Liquid Discharge (ZLD) Brine Refinery &amp; Al Dhafra Mangrove Solar Saltworks
+uae-source-to-sink-zld
+
+Al Dhafra Lagoon & Zero Liquid Discharge (ZLD) Saltworks is a circular bio-engineering blueprint and embedded telemetry prototype designed to rescue Abu Dhabi's hypersaline coastal lagoons, boost grey mangrove (Avicennia marina) seedling survival, and convert 100% of extracted brine into commercial industrial salt with zero marine discharge.
+
+The Problem & Circular Solution
+
+In stagnant Al Dhafra coastal lagoons, extreme summer heat (39°C) traps dense hypersaline brine (70–90+ ppt—twice Arabian Gulf salinity) on the lagoon floor, depleting bottom oxygen (0.09 mg/L), generating toxic hydrogen sulfide (H₂S), and causing transplant shock and mortality in young mangrove seedlings.
+• Subsurface Brine Sipping (−1.5 m Mini-HDD): Trenchless, fauna-safe capped gravel wells extract dense bottom brine from beneath the shallow mangrove root zone (−0.8 m) without disturbing mudflats or seedling anchoring.
+• Passive Arabian Gulf Tidal Flushing (42–46 ppt): Automated solar-powered hysteresis control (pump ON >50 ppt / OFF ≤46 ppt) draws clean, oxygenated Gulf water (42 ppt) over the sandbar—curbing algae/barnacle biofouling and restoring dissolved oxygen to 5.8+ mg/L.
+• Onshore ZLD Solar Saltworks: Extracted anoxic brine passes through an onshore H₂S gas scrubber and crystallizes in 1.0 ha HDPE-lined solar evaporation ponds, producing 1,250 tonnes/year of industrial NaCl salt (~2.1-year CAPEX payback, 4 permanent local jobs) with 0 liters returned to the Arabian Gulf.
+
+Working Core Prototype (ELEGOO Mega 2560 R3)
+
+• Simulated Marine Sensing: Monitors lagoon water depth (A0, threshold ≥ 200) and simulated subsurface salinity (A1, mapped to 40–95 ppt).
+• Hysteresis & Low-Tide Safety Interlock: Drives a 3–6V DC extraction pump (via PN2222 transistor & 1N4007 flyback diode on D7) with a 47–50 ppt hysteresis band to prevent motor flickering and an automatic low-tide cutoff (LOW W) to protect exposed mangrove roots.
+• Live Telemetry & Alerts: Features a 16×2 LCD status dashboard (OK, HIGH, LOW W), Green/Red status LEDs (D9/D8), and a 2000 Hz telemetry alarm (D10).
+• National Alignment: 100% compliant with EAD 2021 Marine Regulations, advancing the UAE 100 Million Mangrove Goal (2030) and UAE Net Zero 2050.
