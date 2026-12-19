@@ -1,5 +1,7 @@
 uae-source-to-sink-zld
 
+> **Judges Start Here:** View our complete working MVP proof, wiring notes, and live vs. simulated breakdown in **[`JUDGES.md`](./JUDGES.md)**.
+
 Al Dhafra Lagoon & Zero Liquid Discharge (ZLD) Saltworks is a circular bio-engineering blueprint and embedded telemetry prototype designed to rescue Abu Dhabi's hypersaline coastal lagoons, boost grey mangrove (Avicennia marina) seedling survival, and convert 100% of extracted brine into commercial industrial salt with zero marine discharge.
 
 The Problem & Circular Solution
