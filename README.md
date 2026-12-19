@@ -2,6 +2,12 @@ uae-source-to-sink-zld
 
 > **Judges Start Here:** View our complete working MVP proof, wiring notes, and live vs. simulated breakdown in **[`JUDGES.md`](./JUDGES.md)**.
 
+## Changes Since Milestone 3 (After 15 December 2026)
+- **Unified Source-to-Sink ZLD Architecture & Master Documentation:** Added `UAE_Unified_Source_to_Sink_ZLD_Master_Deck.pdf`, `UAE_Unified_Source_to_Sink_ZLD_Master_Proposal.pdf`, and converted the 8-slide mangrove case study to `Al_Dhafra_Lagoon_ZLD_Saltworks_8_Slides.pdf` for direct browser viewing.
+- **3D Architectural Cutaway Projection:** Added `Unified_Source_to_Sink_ZLD_3D_Architecture.png.jpg` illustrating the −1.5 m gravel-filtered inverse borewells safely separated beneath the −0.8 m mangrove root zone, connected to the onshore H₂S scrubber, 1.0 ha solar ponds, and 6-stage CO₂ brine refinery.
+- **Judges' Proof & Scope Clarity (`JUDGES.md`):** Created `JUDGES.md` consolidating hardware proof, pinouts, run steps, YouTube demo link (`https://youtu.be/7MmWlu3A1D0`), `.mp4` download instructions, and an explicit Live Hardware vs. Visual ZLD Architecture breakdown.
+- **Regulatory & Partnership Proof:** Added `EAD_TAMM_Partnership_Outreach_Proof.pdf` documenting outreach to the Environment Agency – Abu Dhabi (EAD) via TAMM.
+
 Al Dhafra Lagoon & Zero Liquid Discharge (ZLD) Saltworks is a circular bio-engineering blueprint and embedded telemetry prototype designed to rescue Abu Dhabi's hypersaline coastal lagoons, boost grey mangrove (Avicennia marina) seedling survival, and convert 100% of extracted brine into commercial industrial salt with zero marine discharge.
 
 The Problem & Circular Solution
