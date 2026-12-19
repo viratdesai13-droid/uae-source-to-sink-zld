@@ -15,10 +15,18 @@ Our physical benchtop MVP demonstrates the **automated subsurface brine extracti
   [https://youtu.be/7MmWlu3A1D0](https://youtu.be/7MmWlu3A1D0)
 * **Prototype Physical Setup Photo:**  
   ![Prototype Physical Setup](./Prototype%20Physical%20Setup.jpeg)
-* **Local Repository Video Files (Backup):**
+
+  * **Local Repository Video Files (Backup — Intro, Design Thinking Stages 1–6 & 2 Testers):**
   * [`Introduction to Project Presentation (1).mp4`](./Introduction%20to%20Project%20Presentation%20(1).mp4)
+  * [`Stage 1__Design Thinking_Emphatise Project Presentation (1).mp4`](./Stage%201__Design%20Thinking_Emphatise%20Project%20Presentation%20(1).mp4)
+  * [`Stage 2__Design Thinking_Define Project Presentation.mp4`](./Stage%202__Design%20Thinking_Define%20Project%20Presentation.mp4)
+  * [`Stage 3__Design Thinking_Ideate Project Presentation.mp4`](./Stage%203__Design%20Thinking_Ideate%20Project%20Presentation.mp4)
+  * [`Stage 4__Design Thinking_Prototype Project Presentation (1).mp4`](./Stage%204__Design%20Thinking_Prototype%20Project%20Presentation%20(1).mp4)
+  * [`Stage 5__Design Thinking_Test And Validate Project Presentation (1).mp4`](./Stage%205__Design%20Thinking_Test%20And%20Validate%20Project%20Presentation%20(1).mp4)
+  * [`Stage 6__Conclusion Project Presentation (1).mp4`](./Stage%206__Conclusion%20Project%20Presentation%20(1).mp4)
   * [`TESTER 1 - AL DHAFRA LAGOON & ZLD SALTWORKS (1) (1) (2).mp4`](./TESTER%201%20-%20AL%20DHAFRA%20LAGOON%20&%20ZLD%20SALTWORKS%20(1)%20(1)%20(2).mp4)
   * [`TESTER 2 - AL DHAFRA LAGOON & ZLD SALTWORKS (1) (1).mp4`](./TESTER%202%20-%20AL%20DHAFRA%20LAGOON%20&%20ZLD%20SALTWORKS%20(1)%20(1).mp4)
+
 * **Detailed Wiring & Pinout Guide:** See [`Working Model Setup.pdf`](./Working%20Model%20Setup.pdf) (Pages 1–3) for the full schematic and breadboard pin mapping.
 
 ---
