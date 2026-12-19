@@ -8,7 +8,7 @@ uae-source-to-sink-zld
 - **Judges' Proof & Scope Clarity (`JUDGES.md`):** Created `JUDGES.md` consolidating hardware proof, pinouts, run steps, YouTube demo link (`https://youtu.be/7MmWlu3A1D0`), `.mp4` download instructions, and an explicit Live Hardware vs. Visual ZLD Architecture breakdown.
 - **Regulatory & Partnership Proof:** Added `EAD_TAMM_Partnership_Outreach_Proof.pdf` documenting outreach to the Environment Agency – Abu Dhabi (EAD) via TAMM.
 
-## ======================================================================================================================
+## =============================================
 
 Al Dhafra Lagoon & Zero Liquid Discharge (ZLD) Saltworks is a circular bio-engineering blueprint and embedded telemetry prototype designed to rescue Abu Dhabi's hypersaline coastal lagoons, boost grey mangrove (Avicennia marina) seedling survival, and convert 100% of extracted brine into commercial industrial salt with zero marine discharge.
 
