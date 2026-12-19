@@ -91,5 +91,10 @@ The MVP operates on a **300 ms closed-loop control cycle** (`delay(300)`):
 
 | Subsystem / Component | Status in Current MVP | Details |
 | :--- | :--- | :--- |
-| **Microcontroller & Control Firmware** | **LIVE (Real)** | ELEGOO Mega 2560 R3 executing `al_dhafra_brine_ctrl.ino` in real time every 300 ms. |
+| **Microcontroller & Control Firmware** | **LIVE (Real)** | ELEGOO Mega 2560 R3 executing [`firmware/al_dhafra_brine_ctrl.ino`](./firmware/al_dhafra_brine_ctrl.ino) in real time every 300 ms. |
 | **Water-Level Detection** | **LIVE (Real)** | Physical conductive trace sensor (`A0`) submerged in the water reservoir tank. |
+| **Brine Extraction Pump & Alerts** | **LIVE (Real)** | Physical 3–6V DC pump (`D7` via PN2222 driver), 16×2 LCD, Red/Green LEDs, and 2000 Hz buzzer respond dynamically to sensor inputs. |
+| **Interactive Visual Story (`index.html`)** | **LIVE (Deployed Web App)** | Hosted live at [https://viratdesai13-droid.github.io/uae-source-to-sink-zld/](https://viratdesai13-droid.github.io/uae-source-to-sink-zld/) with working browser audio narration (`Read Aloud`) and automated scene playback (`Auto-Play Story`). |
+| **Subsurface Bottom Salinity (`40–95 ppt`)** | **SIMULATED (Hardware Input)** | Modeled via a physical 10kΩ rotary potentiometer (`A1`) so judges can smoothly sweep across the full 40–95 ppt hypersaline range during benchtop testing. |
+| **Onshore ZLD Refinery & Solar Ponds** | **VISUAL DIAGRAM ONLY (Not in Physical Hardware)** | Downstream H₂S scrubbing, 1.0 ha HDPE solar evaporation ponds (`1,250 t/yr` NaCl), and 6-stage CO₂ brine mineral recovery (`850 L/m³` water + 6 minerals) are not built in physical hardware; they are modeled visually in [`Unified_Source_to_Sink_ZLD_3D_Architecture.png.jpg`](./Unified_Source_to_Sink_ZLD_3D_Architecture.png.jpg), [`visual diagram image of this 6-stage refinery flowchart.jpg`](./visual%20diagram%20image%20of%20this%206-stage%20refinery%20flowchart.jpg), and [`UAE_Unified_Source_to_Sink_ZLD_Master_Deck.pdf`](./UAE_Unified_Source_to_Sink_ZLD_Master_Deck.pdf). |
+| **Field Controller Hardware** | **ARCHITECTURAL PROJECTION** | Benchtop MVP runs on an ELEGOO Mega 2560 R3 via USB; full-scale deployment specifies a solar-powered ESP32 telemetry node. |
