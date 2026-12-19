@@ -15,6 +15,9 @@
 ---
 
 ## 1. Hardware Proof (Working Physical Prototype)
+
+> **Scope Note (Physical Prototype vs. Visual ZLD Architecture):** Our working physical hardware prototype demonstrates the **mangrove lagoon subsurface brine extraction and low-tide safety control loop** (sensors, ELEGOO Mega 2560 controller, 16×2 LCD, LED/buzzer alerts, and extraction pump). The **downstream Zero Liquid Discharge (ZLD) brine treatment** (onshore H₂S scrubber, 1.0 ha solar evaporation ponds, and 6-stage CO₂ mineral refinery) is **not built in physical hardware** in this MVP—it is represented through the **3D architectural projection and process flow diagrams** in Section 2.
+
 Our physical benchtop MVP demonstrates the **automated subsurface brine extraction & low-tide safety control loop** using an **ELEGOO Mega 2560 R3**, a simulated acrylic mangrove lagoon basin, a water-level reservoir, a 16×2 LCD telemetry readout, status LEDs, an audible 2000 Hz piezo alarm, and a transistor-driven 3–6V DC extraction pump.
 
 * **Watch Working Model, Design Thinking Steps & 2 Testers (YouTube):**  
@@ -46,8 +49,8 @@ The MVP operates on a **300 ms closed-loop control cycle** (`delay(300)`):
    * **Hypersaline Alert (`Salinity > 50 ppt` & `Water Level ≥ 200`):** Turns the extraction pump **ON** (`Pin D7` via PN2222 NPN transistor + 1N4007 flyback diode), illuminates the Red LED (`Pin D8`), sounds the 2000 Hz buzzer (`Pin D10`), and displays `HIGH` on the LCD.
    * **Hysteresis Flushing Band (`47–50 ppt` & `Water Level ≥ 200`):** Holds the previous pump state so the pump keeps flushing dense bottom brine until clean Gulf water restores equilibrium, preventing rapid motor flickering.
    * **Healthy Equilibrium (`Salinity ≤ 46 ppt` & `Water Level ≥ 200`):** Shuts the pump and buzzer **OFF**, turns the Green LED **ON** (`Pin D9`), and displays `OK`.
-3. **Downstream ZLD Brine Treatment & Unified Source-to-Sink Architecture:**
-   * Once extracted from `-1.5 m` beneath the `-0.8 m` mangrove root zone via sealed-top gravel-filtered inverse borewells, anoxic brine is routed onshore through an H₂S gas scrubber, 1.0 ha HDPE solar evaporation ponds, and a pressurized CO₂-assisted 6-stage Zero Liquid Discharge (ZLD) refinery so **0 liters** return to the Arabian Gulf:
+3. **Downstream ZLD Brine Treatment & Unified Source-to-Sink Architecture (Visual Diagrams):**
+   * Once extracted from `-1.5 m` beneath the `-0.8 m` mangrove root zone via sealed-top gravel-filtered inverse borewells, anoxic brine is modeled as being routed onshore through an H₂S gas scrubber, 1.0 ha HDPE solar evaporation ponds, and a pressurized CO₂-assisted 6-stage Zero Liquid Discharge (ZLD) refinery so **0 liters** return to the Arabian Gulf:
    ![Unified Source-to-Sink ZLD 3D Architecture](./Unified_Source_to_Sink_ZLD_3D_Architecture.png.jpg)
    ![6-Stage ZLD Refinery Flowchart](./visual%20diagram%20image%20of%20this%206-stage%20refinery%20flowchart.jpg)
 
@@ -90,5 +93,3 @@ The MVP operates on a **300 ms closed-loop control cycle** (`delay(300)`):
 | :--- | :--- | :--- |
 | **Microcontroller & Control Firmware** | **LIVE (Real)** | ELEGOO Mega 2560 R3 executing `al_dhafra_brine_ctrl.ino` in real time every 300 ms. |
 | **Water-Level Detection** | **LIVE (Real)** | Physical conductive trace sensor (`A0`) submerged in the water reservoir tank. |
-| **Brine Extraction Pump & Alerts** | **LIVE (Real)** | Physical 3–6V DC pump (`D7` via PN2222 driver), 16×2 LCD, Red/Green LEDs, and 2000 Hz buzzer respond dynamically to sensor inputs. |
-| **Interactive Visual Story (`index.html`)** | **LIVE (Deployed Web App)** | Hosted live at [https://viratdesai13-droid.github.io/uae-source-to-sink-zld/](https://viratdesai13-droid.github.io/uae-source-to-sink-zld/) with working browser audio narration (`Read Aloud`) and automated scene playback (`Auto-Play Story`). |
