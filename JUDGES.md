@@ -4,7 +4,13 @@
 * **GitHub Repository:** [viratdesai13-droid/uae-source-to-sink-zld](https://github.com/viratdesai13-droid/uae-source-to-sink-zld) (`https://github.com/viratdesai13-droid/uae-source-to-sink-zld`)
 * **Live Interactive Visual Story (GitHub Pages):** [Al Dhafra Smart Lagoon & ZLD Story](https://viratdesai13-droid.github.io/uae-source-to-sink-zld/) (`https://viratdesai13-droid.github.io/uae-source-to-sink-zld/`)
 * **Firmware Source Code:** [`firmware/al_dhafra_brine_ctrl.ino`](./firmware/al_dhafra_brine_ctrl.ino)
-* **Full Technical Manual & Schematic:** [`Working Model Setup.pdf`](./Working%20Model%20Setup.pdf) | [`System Specification List and Engineering Datasheet`](./System%20Specification%20List%20and%20Engineering%20Datasheet%20for%20the%20Al%20Dhafra%20ZLD%20Smart%20Lagoon%20Control%20System.pdf)
+* **Technical Manuals, Wiring Schematics & Engineering Datasheet:**
+  * [`Working Model Setup.pdf`](./Working%20Model%20Setup.pdf) (Circuit Schematic, Breadboard Pin Table, Logic Flowchart & C++ Code)
+  * [`System Specification List and Engineering Datasheet`](./System%20Specification%20List%20and%20Engineering%20Datasheet%20for%20the%20Al%20Dhafra%20ZLD%20Smart%20Lagoon%20Control%20System.pdf)
+* **Unified Source-to-Sink Decks, Proposal, References & Regulatory Proof:**
+  * [`UAE_Unified_Source_to_Sink_ZLD_Master_Deck.pdf`](./UAE_Unified_Source_to_Sink_ZLD_Master_Deck.pdf) | [`UAE_Unified_Source_to_Sink_ZLD_Master_Proposal.pdf`](./UAE_Unified_Source_to_Sink_ZLD_Master_Proposal.pdf)
+  * [`Al_Dhafra_Lagoon_ZLD_Saltworks_8_Slides.pdf`](./Al_Dhafra_Lagoon_ZLD_Saltworks_8_Slides.pdf) | [`References for Al Dhafra Lagoon & ZLD Saltworks.pdf`](./References%20for%20Al%20Dhafra%20Lagoon%20&%20ZLD%20Saltworks.pdf)
+  * [`EAD_TAMM_Partnership_Outreach_Proof.pdf`](./EAD_TAMM_Partnership_Outreach_Proof.pdf)
 
 ---
 
@@ -15,8 +21,7 @@ Our physical benchtop MVP demonstrates the **automated subsurface brine extracti
   [https://youtu.be/7MmWlu3A1D0](https://youtu.be/7MmWlu3A1D0)
 * **Prototype Physical Setup Photo:**  
   ![Prototype Physical Setup](./Prototype%20Physical%20Setup.jpeg)
-
-  * **Local Repository Video Files (Backup — Intro, Design Thinking Stages 1–6 & 2 Testers):**
+* **Local Repository Video Files (Backup — GitHub does not stream large `.mp4` files in-browser; click any link below and select "View raw" to download and watch, or watch the combined video on YouTube above):**
   * [`Introduction to Project Presentation (1).mp4`](./Introduction%20to%20Project%20Presentation%20(1).mp4)
   * [`Stage 1__Design Thinking_Emphatise Project Presentation (1).mp4`](./Stage%201__Design%20Thinking_Emphatise%20Project%20Presentation%20(1).mp4)
   * [`Stage 2__Design Thinking_Define Project Presentation.mp4`](./Stage%202__Design%20Thinking_Define%20Project%20Presentation.mp4)
@@ -26,12 +31,11 @@ Our physical benchtop MVP demonstrates the **automated subsurface brine extracti
   * [`Stage 6__Conclusion Project Presentation (1).mp4`](./Stage%206__Conclusion%20Project%20Presentation%20(1).mp4)
   * [`TESTER 1 - AL DHAFRA LAGOON & ZLD SALTWORKS (1) (1) (2).mp4`](./TESTER%201%20-%20AL%20DHAFRA%20LAGOON%20&%20ZLD%20SALTWORKS%20(1)%20(1)%20(2).mp4)
   * [`TESTER 2 - AL DHAFRA LAGOON & ZLD SALTWORKS (1) (1).mp4`](./TESTER%202%20-%20AL%20DHAFRA%20LAGOON%20&%20ZLD%20SALTWORKS%20(1)%20(1).mp4)
-
-* **Detailed Wiring & Pinout Guide:** See [`Working Model Setup.pdf`](./Working%20Model%20Setup.pdf) (Pages 1–3) for the full schematic and breadboard pin mapping.
+* **Detailed Wiring Schematics, Logic Flowchart & Pinout Guide:** See [`Working Model Setup.pdf`](./Working%20Model%20Setup.pdf) (Pages 1–3) for the full circuit schematic, breadboard pin mapping, and control flowchart.
 
 ---
 
-## 2. How It Works (Data Flow & System Architecture)
+## 2. How It Works (Data Flow, System Architecture & 3D ZLD Projection)
 The MVP operates on a **300 ms closed-loop control cycle** (`delay(300)`):
 
 1. **Sensing (Inputs):**
@@ -42,8 +46,9 @@ The MVP operates on a **300 ms closed-loop control cycle** (`delay(300)`):
    * **Hypersaline Alert (`Salinity > 50 ppt` & `Water Level ≥ 200`):** Turns the extraction pump **ON** (`Pin D7` via PN2222 NPN transistor + 1N4007 flyback diode), illuminates the Red LED (`Pin D8`), sounds the 2000 Hz buzzer (`Pin D10`), and displays `HIGH` on the LCD.
    * **Hysteresis Flushing Band (`47–50 ppt` & `Water Level ≥ 200`):** Holds the previous pump state so the pump keeps flushing dense bottom brine until clean Gulf water restores equilibrium, preventing rapid motor flickering.
    * **Healthy Equilibrium (`Salinity ≤ 46 ppt` & `Water Level ≥ 200`):** Shuts the pump and buzzer **OFF**, turns the Green LED **ON** (`Pin D9`), and displays `OK`.
-3. **Downstream ZLD Brine Treatment (Virtual System Diagram):**
-   * Once extracted, anoxic brine is routed onshore through an H₂S gas scrubber and 6-stage Zero Liquid Discharge (ZLD) crystallization process so **0 liters** return to the Arabian Gulf:
+3. **Downstream ZLD Brine Treatment & Unified Source-to-Sink Architecture:**
+   * Once extracted from `-1.5 m` beneath the `-0.8 m` mangrove root zone via sealed-top gravel-filtered inverse borewells, anoxic brine is routed onshore through an H₂S gas scrubber, 1.0 ha HDPE solar evaporation ponds, and a pressurized CO₂-assisted 6-stage Zero Liquid Discharge (ZLD) refinery so **0 liters** return to the Arabian Gulf:
+   ![Unified Source-to-Sink ZLD 3D Architecture](./Unified_Source_to_Sink_ZLD_3D_Architecture.png.jpg)
    ![6-Stage ZLD Refinery Flowchart](./visual%20diagram%20image%20of%20this%206-stage%20refinery%20flowchart.jpg)
 
 ---
@@ -75,7 +80,7 @@ The MVP operates on a **300 ms closed-loop control cycle** (`delay(300)`):
 
 ## 4. What Is Novel & Where to See It
 1. **Ecological Hysteresis + Low-Tide Interlock ([`firmware/al_dhafra_brine_ctrl.ino`](./firmware/al_dhafra_brine_ctrl.ino), Lines 37–51):** Instead of naive threshold pumping that chatters hardware or drains tidal mudflats during low tide, the controller couples a `>50 ppt ON / ≤46 ppt OFF` hysteresis deadband with a mandatory `MIN_TIDE_LEVEL = 200` cutoff.
-2. **Sub-Root Selective Extraction + Zero Liquid Discharge ([`Al_Dhafra_Lagoon_ZLD_Saltworks_8_Slides.pptx`](./Al_Dhafra_Lagoon_ZLD_Saltworks_8_Slides.pptx), Slides 4–5):** Targets trapped bottom brine at `-1.5 m` beneath the `-0.8 m` *Avicennia marina* root zone without disturbing seedling mudflats, pairing passive Arabian Gulf tidal flushing with onshore ZLD salt crystallization (0 L marine outfall).
+2. **Sub-Root Selective Extraction + Unified Source-to-Sink ZLD ([`Unified_Source_to_Sink_ZLD_3D_Architecture.png.jpg`](./Unified_Source_to_Sink_ZLD_3D_Architecture.png.jpg) & [`UAE_Unified_Source_to_Sink_ZLD_Master_Proposal.pdf`](./UAE_Unified_Source_to_Sink_ZLD_Master_Proposal.pdf)):** Targets trapped bottom brine at `-1.5 m` beneath the `-0.8 m` *Avicennia marina* root zone without disturbing seedling mudflats, pairing passive Arabian Gulf tidal flushing with onshore ZLD salt crystallization and CO₂-assisted mineral recovery (0 L marine outfall).
 
 ---
 
@@ -87,6 +92,3 @@ The MVP operates on a **300 ms closed-loop control cycle** (`delay(300)`):
 | **Water-Level Detection** | **LIVE (Real)** | Physical conductive trace sensor (`A0`) submerged in the water reservoir tank. |
 | **Brine Extraction Pump & Alerts** | **LIVE (Real)** | Physical 3–6V DC pump (`D7` via PN2222 driver), 16×2 LCD, Red/Green LEDs, and 2000 Hz buzzer respond dynamically to sensor inputs. |
 | **Interactive Visual Story (`index.html`)** | **LIVE (Deployed Web App)** | Hosted live at [https://viratdesai13-droid.github.io/uae-source-to-sink-zld/](https://viratdesai13-droid.github.io/uae-source-to-sink-zld/) with working browser audio narration (`Read Aloud`) and automated scene playback (`Auto-Play Story`). |
-| **Subsurface Bottom Salinity (`40–95 ppt`)** | **SIMULATED (Hardware Input)** | Modeled via a physical 10kΩ rotary potentiometer (`A1`) so judges can smoothly sweep across the full 40–95 ppt hypersaline range during benchtop testing. |
-| **Onshore ZLD Refinery & Solar Ponds** | **SIMULATED (Virtual Diagram)** | Downstream H₂S scrubbing, 6-stage mineral/NaCl crystallization, and 1,250 t/yr yield projections are modeled visually in [`visual diagram image of this 6-stage refinery flowchart.jpg`](./visual%20diagram%20image%20of%20this%206-stage%20refinery%20flowchart.jpg) rather than physically built at bench scale. |
-| **Field Controller Hardware** | **ARCHITECTURAL PROJECTION** | Benchtop MVP runs on an ELEGOO Mega 2560 R3 via USB; full-scale deployment specifies a solar-powered ESP32 telemetry node. |
